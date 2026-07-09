@@ -1,0 +1,27 @@
+[package]
+name = "wgpu-tracer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.102"
+winit = "0.30.13"
+env_logger = "0.11.10"
+log = "0.4.30"
+wgpu = "29.0.3"
+pollster = "0.4.0"
+bytemuck = { version = "1.25", features = [ "derive" ] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+glam = "0.33.0"
+web-time = "1.1.0" #instant tells you to use web-time
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+console_error_panic_hook = "0.1.7"
+console_log = "1.0.0"
+wgpu = { version = "29.0.3", features = ["webgl"] }
+wasm-bindgen = "0.2.122"
+wasm-bindgen-futures = "0.4.72"
+web-sys = { version = "0.3.99", features = [ "Document", "Window", "Element"] }
+
+[lib]
+crate-type = ["cdylib", "rlib"]
